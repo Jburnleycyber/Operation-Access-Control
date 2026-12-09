@@ -1,5 +1,5 @@
 # Operation Access Control
-
+![Operation Access Control: Keycloak IAM lab](./Operation-Access-Control-Thumbnail.jpg)
 I built a local Keycloak lab to test how employee access should change when someone joins, transfers, and leaves. The people, approvals, and business roles are fictional. I made the changes myself and verified them against Keycloak's account views and event logs.
 
 ## What I owned
