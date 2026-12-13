@@ -18,6 +18,34 @@ Times below are from the lab on December 8, 2026, Central Time. Approvals are sc
 | IAM-002 · Transfer | Fictional Finance manager | Removed `Lab-Support` before adding `Lab-Finance`. The transfer called for replacing the old membership, not accumulating access from both departments. | The admin log showed removal at 5:45 p.m. and the new grant at 5:47 p.m. The Groups view showed no memberships in between and Finance as the only direct membership afterward. |
 | IAM-003 · Offboard | Fictional HR representative | Disabled the account, explicitly logged out its existing session, and removed the remaining Finance membership. I kept the account record rather than deleting it so its audit trail could still be reviewed. | At 5:49 p.m., the account was updated. A session was still listed after disabling. After the 5:51 p.m. logout action, Jordan's Sessions view showed none. The 5:52 p.m. membership removal left no groups, and a fresh login at 5:52 p.m. was denied with `LOGIN_ERROR` / `user_disabled`. |
 
+## Illustrated walkthrough
+
+### 1. Onboard Jordan
+
+I granted Support access only. This check confirms that Jordan received the approved group without inheriting Finance access.
+
+![Jordan’s Groups view shows only Support](./evidence/01-support-only.png)
+
+### 2. Replace access after the transfer
+
+I removed Support before adding Finance so Jordan would not keep both sets of permissions. The final Groups view shows Finance only.
+
+![Jordan’s Groups view shows only Finance](./evidence/02-finance-only.png)
+
+### 3. End sessions and remove remaining access
+
+Disabling the account still left a session listed. I explicitly signed out the session, checked that the session list was empty, and removed the remaining group membership.
+
+![No active sessions listed after logout](./evidence/03-no-active-sessions.png)
+
+![No group memberships after offboarding](./evidence/04-no-groups-after-offboarding.png)
+
+### 4. Test a new sign-in
+
+I tried a fresh Account Console sign-in separately. Keycloak denied the attempt because the account was disabled.
+
+![Fresh Account Console sign-in denied](./evidence/05-sign-in-denied.png)
+
 ## What I found
 
 The most useful checkpoint came during offboarding: **after I disabled the account, Keycloak still listed the existing Account Console session**. I did not assume the session still worked, or that it was already gone. I ran the logout action, checked that the session list was empty, and then separately verified that a new sign-in was denied. Those are two different checks.
